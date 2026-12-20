@@ -6,7 +6,9 @@ from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
 # Load English stop words
-stop_words = set(stopwords.words("english"))
+stop_words = set(stopwords.words("english")) - {
+    "no", "nor", "not"
+}
 
 # Initialize stemmer
 stemmer = PorterStemmer()
