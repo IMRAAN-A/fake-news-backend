@@ -19,14 +19,15 @@ data = pd.read_csv("dataset/cleaned_news.csv")
 # 2. Remove missing values
 data = data.dropna(subset=["clean_text", "label"])
 
-# 3. Check dataset labels
+# 3. Check labels
 data["label"] = data["label"].astype(int)
 
 print("Dataset label counts:")
 print(data["label"].value_counts())
 
-print("\nSample dataset:")
-print(data[["clean_text", "label"]].head())
+# Confirm both classes exist
+if set(data["label"].unique()) != {0, 1}:
+    raise ValueError("Dataset must contain labels 0 and 1")
 
 # 4. Separate input and output
 X = data["clean_text"].astype(str)
